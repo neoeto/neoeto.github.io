@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>neoeto - Local-First Native Software & Open Source Tools</title>
+    <meta
+      name="description"
+      content="Independent software portfolio of neoeto: local-first desktop tools, systems networking, and edge services built with Rust, Tauri, Swift, and Cloudflare."
+    />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0D10" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/assets/icons/computer-entangle.png" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("neoeto-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFA] text-[#18181B] dark:bg-[#0B0D10] dark:text-[#F4F4F5] antialiased selection:bg-[#2563EB]/20 selection:text-[#1D4ED8] dark:selection:text-[#93C5FD]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
